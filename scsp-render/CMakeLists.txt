@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.28)
+project(scsp-render CXX)
+
+# Build the Ymir core library alongside this tool.
+set(YMIR_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../Ymir" CACHE PATH "Ymir checkout")
+if (NOT EXISTS "${YMIR_DIR}/CMakeLists.txt")
+    message(FATAL_ERROR "Set YMIR_DIR to the path of a Ymir checkout")
+endif ()
+set(Ymir_LIBRARY_ONLY ON CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_TESTS OFF CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_SANDBOX OFF CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_YMDASM OFF CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_IPO OFF CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_UPDATE_CHECKS OFF CACHE BOOL "" FORCE)
+set(Ymir_ENABLE_DEVLOG OFF CACHE BOOL "" FORCE)
+add_subdirectory("${YMIR_DIR}" ymir EXCLUDE_FROM_ALL)
+
+add_executable(scsp_render scsp_render.cpp)
+target_compile_features(scsp_render PRIVATE cxx_std_20)
+target_link_libraries(scsp_render PRIVATE ymir::ymir-core)

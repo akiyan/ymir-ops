@@ -1,0 +1,16 @@
+/bios/
+/discs/
+/profiles/
+/work/
+/captures/
+/logs/
+/build/
+*.bin
+*.cue
+*.iso
+*.chd
+*.mkv
+*.png
+*.raw
+*.wav
+__pycache__/
